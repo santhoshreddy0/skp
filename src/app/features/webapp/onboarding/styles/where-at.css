@@ -1,0 +1,51 @@
+.onboarding-where-at-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 264px));
+  gap: 20px;
+  width: 100%;
+  max-width: 832px;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .onboarding-where-at-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .onboarding-where-at-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.onboarding-where-at-stack {
+  display: flex;
+  width: 100%;
+  max-width: 832px;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.onboarding-where-at-heading {
+  max-width: 678px;
+  text-align: center;
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}
+
+.onboarding-where-at-sub {
+  max-width: 788px;
+  text-align: center;
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}

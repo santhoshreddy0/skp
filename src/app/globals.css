@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "../styles/tokens-generated.css";
+@import "./design-tokens.css";
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* v4: configure sources + safelist in CSS */
+@source "./**/*.{ts,tsx,js,jsx,mdx}";
+@source inline("origin-bottom", "origin-center", "scale-[0.65]", "scale-[0.80]");
+
+/* Tailwind v4: Configure custom fonts using CSS variables from Next.js */
+@theme {
+  --font-lexend: var(--font-lexend), "Lexend", sans-serif;
+  --font-be-vietnam-pro:
+    var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
+}
+
+/* Prevent horizontal scrolling globally and ensure single scroll context */
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/*
+ * Microsoft Edge (and IE legacy) inject a native "show password" control on
+ * <input type="password">. We already render a custom eye toggle — hide the
+ * browser control to avoid two icons side by side.
+ */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Hide default scrollbar for custom scrollbar implementation */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Profile page: main content panel rounded corners (survives build/purge) */
+.profile-main-panel {
+  border-radius: 40px;
+}

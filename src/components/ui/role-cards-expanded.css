@@ -1,0 +1,28 @@
+/* Expanded role card content wrapper – layout and spacing via media queries */
+
+.expanded-role-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1 0 0;
+  align-self: stretch;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Laptop: padding 36px 36px 24px 36px, gap 24px */
+@media (max-width: 1919px) {
+  .expanded-role-card-content {
+    padding: 36px 36px 24px 36px;
+    gap: 24px;
+  }
+}
+
+/* Desktop (1920px and up): padding 48px, gap 36px */
+@media (min-width: 1920px) {
+  .expanded-role-card-content {
+    padding: 48px;
+    gap: 36px;
+  }
+}

@@ -1,0 +1,773 @@
+/* Career Pathways Imagination Section */
+.career-pathways-section {
+  background: transparent;
+  padding: 0px 100px 120px 100px;
+  margin: 120px auto;
+  max-width: 1400px;
+  text-align: left;
+  position: relative;
+  overflow: visible;
+}
+
+.career-pathways-title {
+  font-size: var(--text-h1-size, 61px);
+  line-height: var(--text-h1-line-height, 74px);
+  font-weight: var(--text-h1-font-weight, 700);
+  letter-spacing: var(--text-h1-letter-spacing, -0.015em);
+  font-family: var(--font-lexend);
+  color: var(--color-text-primary);
+  margin-bottom: 28px;
+  max-width: 1078px;
+}
+
+.career-pathways-title .highlight-blue {
+  background: linear-gradient(
+    90deg,
+    var(--color-purple-400) 0%,
+    var(--color-blue-400) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.career-pathways-description {
+  font-size: var(--text-paragraph-1-size, 18px);
+  line-height: var(--text-paragraph-1-line-height, 28px);
+  font-weight: var(--text-paragraph-1-font-weight, 400);
+  font-family: var(--font-lexend);
+  color: var(--color-text-secondary);
+  max-width: 1078px;
+  margin: 0;
+}
+
+.pathways-visualization {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 500px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.pathways-visualization-bg {
+  position: absolute;
+  width: 1200px;
+  height: 300px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-pathway-blue-subtle) 0%,
+    var(--color-purple-100) 100%
+  );
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.6;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pathways-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* User Avatar Node */
+.user-node {
+  position: absolute;
+  left: 156px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.user-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-label {
+  position: absolute;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: var(--font-lexend);
+  color: #2d2d2d;
+  top: 100%;
+  margin-top: 12px;
+  transition: all 0.6s ease;
+}
+
+.user-label.top-position {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Role Label */
+.role-label {
+  position: absolute;
+  width: 158px;
+  height: 61px;
+  top: 100%;
+  margin-top: 16px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInRole 0.6s ease-out;
+  transition: all 0.6s ease;
+}
+
+/* Role 1 - Green */
+.role-label.role-1 {
+  border: 2px solid #5a7a4d;
+  background-color: rgba(193, 221, 181, 0.35);
+}
+
+.role-label.role-1 span {
+  color: #5a7a4d;
+}
+
+/* Role 2 - Blue */
+.role-label.role-2 {
+  border: 2px solid #3d82cd;
+  background-color: rgba(140, 181, 225, 0.2);
+}
+
+.role-label.role-2 span {
+  color: #3d82cd;
+}
+
+/* Role 3 - Yellow */
+.role-label.role-3 {
+  border: 2px solid #dca703;
+  background-color: rgba(255, 238, 185, 0.2);
+}
+
+.role-label.role-3 span {
+  color: #dca703;
+}
+
+.role-label span {
+  font-size: 24px;
+  font-weight: 500;
+  font-family: "Be Vietnam Pro", var(--font-lexend);
+  transition: color 0.6s ease;
+}
+
+@keyframes fadeInRole {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SVG Paths */
+.pathways-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Pathway Labels */
+.pathway-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 36px 12px 16px;
+  background: #ffffff;
+  border-radius: 50px;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: var(--font-lexend);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 5;
+  max-width: calc(100% - 20px);
+  border: 4px solid #cccdce;
+}
+
+.label-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.label-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pathway-label span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Label connectors */
+.vertical-connector.active {
+  stroke: #9cbb8f !important;
+  stroke-width: 6 !important;
+  stroke-opacity: 1 !important;
+  filter: drop-shadow(0 0 8px #9cbb8f) drop-shadow(0 0 16px #9cbb8f);
+}
+
+.vertical-connector.active:not(.path-moving) {
+  stroke-dasharray: none !important;
+}
+
+.vertical-connector.path-moving {
+  stroke-dasharray: 350 !important;
+  animation: hidePath 2s linear forwards;
+}
+
+@keyframes hidePath {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 350;
+  }
+}
+
+/* Vertical Pathway */
+.vertical-label {
+  bottom: calc(50% + 106px);
+  left: 453px;
+  transform: translateY(0);
+  transform-origin: center center;
+  color: #2d2d2d;
+  transition:
+    border-color 0.6s ease,
+    background-color 0.6s ease;
+}
+
+.vertical-label.active {
+  border-color: #9cbb8f;
+  background-color: #f2f6f0;
+}
+
+.vertical-label.moving {
+  will-change: transform, opacity;
+  animation: moveAlongPath 2s linear forwards;
+}
+
+@keyframes moveAlongPath {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-53px, 46px);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-133px, 96px);
+    opacity: 1;
+  }
+  85% {
+    transform: translate(-213px, 106px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-263px, 106px);
+    opacity: 0;
+  }
+}
+
+.vertical-icon {
+  background: linear-gradient(135deg, #7bc578 0%, #a3d9a5 100%);
+  color: #ffffff;
+}
+
+/* Lateral Pathway */
+.lateral-label {
+  top: 50%;
+  left: 720px;
+  transform: translateY(-50%);
+  transform-origin: center center;
+  color: #2d2d2d;
+  white-space: nowrap;
+  transition:
+    border-color 0.6s ease,
+    background-color 0.6s ease;
+}
+
+.lateral-label.active {
+  border-color: #8cb5e1;
+  background-color: #ecf3f6;
+}
+
+.lateral-label.moving {
+  will-change: transform, opacity;
+  animation: moveAlongLateralPath 2s linear forwards;
+}
+
+@keyframes moveAlongLateralPath {
+  0% {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-380px, -50%);
+    opacity: 1;
+  }
+  90% {
+    transform: translate(-480px, -50%);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-530px, -50%);
+    opacity: 0;
+  }
+}
+
+.lateral-icon {
+  background: #e8e8e8;
+  color: #6b6b6b;
+}
+
+/* Lateral path active state */
+.lateral-path.active {
+  stroke: #8cb5e1 !important;
+  stroke-width: 6 !important;
+  stroke-opacity: 1 !important;
+  filter: drop-shadow(0 0 8px #8cb5e1) drop-shadow(0 0 16px #8cb5e1);
+}
+
+.lateral-path.active:not(.path-moving) {
+  stroke-dasharray: none !important;
+}
+
+.lateral-path.path-moving {
+  stroke-dasharray: 700 !important;
+  animation: hideLateralPath 2s linear forwards;
+}
+
+@keyframes hideLateralPath {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 700;
+  }
+}
+
+/* Alternate Pathway */
+.alternate-label {
+  top: calc(50% + 106px);
+  left: 453px;
+  transform: translateY(0);
+  transform-origin: center center;
+  color: #6b6b6b;
+  transition:
+    border-color 0.6s ease,
+    background-color 0.6s ease;
+}
+
+.alternate-label.active {
+  border-color: #ffdd73;
+  background-color: #fdf8ec;
+}
+
+.alternate-label.moving {
+  will-change: transform, opacity;
+  animation: moveAlongAlternatePath 2s linear forwards;
+}
+
+@keyframes moveAlongAlternatePath {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-53px, -46px);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-133px, -96px);
+    opacity: 1;
+  }
+  85% {
+    transform: translate(-213px, -106px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-263px, -106px);
+    opacity: 0;
+  }
+}
+
+.alternate-icon {
+  background: #f5f5f5;
+  color: #a0a0a0;
+}
+
+/* Alternate path active state */
+.alternate-connector.active {
+  stroke: #ffdd73 !important;
+  stroke-width: 6 !important;
+  stroke-opacity: 1 !important;
+  filter: drop-shadow(0 0 8px #ffdd73) drop-shadow(0 0 16px #ffdd73);
+}
+
+.alternate-connector.active:not(.path-moving) {
+  stroke-dasharray: none !important;
+}
+
+.alternate-connector.path-moving {
+  stroke-dasharray: 350 !important;
+  animation: hideAlternatePath 2s linear forwards;
+}
+
+@keyframes hideAlternatePath {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 350;
+  }
+}
+
+/* Vertical left icon animation */
+.vertical-left-icon {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  top: 50%;
+  left: 226px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  animation: moveToCircle 2s ease-out forwards;
+}
+
+.vertical-left-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes moveToCircle {
+  0% {
+    left: 226px;
+    opacity: 1;
+  }
+  100% {
+    left: 43px;
+    opacity: 1;
+  }
+}
+
+/* Lateral left icon animation */
+.lateral-left-icon {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  top: 50%;
+  left: 226px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  animation: moveToVerticalLeft 2s ease-out forwards;
+}
+
+.lateral-left-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes moveToVerticalLeft {
+  0% {
+    left: 226px;
+    opacity: 1;
+  }
+  100% {
+    left: 63px;
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .career-pathways-section {
+    padding: 60px 40px 80px 40px;
+    margin: 80px 20px;
+  }
+
+  .career-pathways-title {
+    font-size: var(--text-h2-size, 49px);
+  }
+
+  .pathways-visualization {
+    height: 450px;
+    max-width: 800px;
+  }
+
+  .user-node {
+    left: 50px;
+  }
+
+  .user-avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .pathway-label {
+    font-size: 18px;
+    padding: 12px 28px;
+    gap: 12px;
+  }
+
+  .label-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .vertical-label {
+    bottom: calc(50% + 80px);
+    left: 240px;
+  }
+
+  .lateral-label {
+    left: 470px;
+  }
+
+  .alternate-label {
+    top: calc(50% + 80px);
+    left: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .career-pathways-section {
+    padding: 40px 24px 60px 24px;
+    margin: 60px 16px;
+  }
+
+  .career-pathways-title {
+    font-size: var(--text-h3-size, 39px);
+  }
+
+  .career-pathways-description {
+    font-size: var(--text-body-size, 16px);
+  }
+
+  .pathways-visualization {
+    height: 400px;
+    max-width: 600px;
+  }
+
+  .user-node {
+    left: 40px;
+  }
+
+  .user-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .user-label {
+    font-size: 16px;
+  }
+
+  .pathway-label {
+    font-size: 14px;
+    padding: 8px 20px;
+    gap: 8px;
+  }
+
+  .label-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .vertical-label {
+    bottom: calc(50% + 70px);
+    left: 180px;
+  }
+
+  .lateral-label {
+    left: 340px;
+  }
+
+  .alternate-label {
+    top: calc(50% + 70px);
+    left: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .career-pathways-section {
+    padding: 32px 20px 50px 20px;
+    margin: 40px 12px;
+  }
+
+  .career-pathways-title {
+    font-size: var(--text-h4-size, 24px);
+  }
+
+  .pathways-visualization {
+    height: 350px;
+    max-width: 450px;
+  }
+
+  .user-node {
+    left: 20px;
+  }
+
+  .user-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .user-label {
+    font-size: 14px;
+  }
+
+  .pathway-label {
+    font-size: 11px;
+    padding: 6px 14px;
+    gap: 6px;
+  }
+
+  .label-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .vertical-label {
+    bottom: calc(50% + 60px);
+    left: 120px;
+  }
+
+  .lateral-label {
+    left: 230px;
+  }
+
+  .alternate-label {
+    top: calc(50% + 60px);
+    left: 120px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 380px) {
+  .pathways-visualization {
+    max-width: 350px;
+  }
+
+  .pathway-label {
+    font-size: 10px;
+    padding: 5px 12px;
+    gap: 5px;
+  }
+
+  .label-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .vertical-label {
+    bottom: calc(50% + 50px);
+    left: 90px;
+  }
+
+  .lateral-label {
+    left: 180px;
+  }
+
+  .alternate-label {
+    top: calc(50% + 50px);
+    left: 90px;
+  }
+}
+
+/* Mobile-specific styles using deviceType prop */
+.career-pathways-section.mobile-device {
+  padding: 40px 20px 40px 20px !important;
+  margin: 60px auto 60px !important;
+  text-align: center !important;
+  max-width: 100% !important;
+}
+
+.career-pathways-section.mobile-device .career-pathways-title {
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  margin-bottom: 16px !important;
+  max-width: 100% !important;
+}
+
+.career-pathways-section.mobile-device .career-pathways-description {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  max-width: 100% !important;
+}
+
+.career-pathways-section.mobile-device .career-pathways-description br {
+  display: none;
+}
+
+/* Mobile Explore CTA (replaces pathways visualization) */
+.career-pathways-section.mobile-device .career-pathways-cta-wrapper {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.career-pathways-section.mobile-device .career-pathways-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  height: 48px;
+  box-sizing: border-box;
+  background: #46e9d9;
+  border: none;
+  border-radius: 60px;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: var(--font-lexend);
+  color: #001a32;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.career-pathways-section.mobile-device .career-pathways-cta:active {
+  transform: scale(1.05);
+}

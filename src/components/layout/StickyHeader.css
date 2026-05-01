@@ -1,0 +1,137 @@
+/* StickyHeader responsive styles */
+
+.sticky-header {
+  position: fixed;
+  top: 12px;
+  /* Center the element: use 50% minus half max-width for centering, but ensure at least 16px padding */
+  left: max(16px, calc(50% - 640px));
+  z-index: 50;
+  /* Initial state: transparent background */
+  background: transparent;
+  backdrop-filter: none;
+  border: 2px solid transparent;
+  border-radius: 80px;
+  box-shadow: none;
+  height: 80px;
+  /* Max-width constrains the element size, width is responsive but never exceeds max-width */
+  max-width: 1280px;
+  width: min(calc(100vw - 32px), 1280px);
+  box-sizing: border-box;
+  /* Smooth transition for all properties */
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Scrolled state: frosted glass background */
+.sticky-header.scrolled {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* For screens 1920px and above */
+@media (min-width: 1920px) {
+  .sticky-header:not(.mobile) {
+    max-width: 1440px;
+    /* Update centering calculation for 1440px max-width (720px is half of 1440px) */
+    left: max(16px, calc(50% - 720px));
+    width: min(calc(100vw - 32px), 1440px);
+  }
+}
+
+/* Container inside header with 60px padding */
+.sticky-header-container {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+/* Navigation with 60px spacing */
+.sticky-header-nav {
+  display: flex;
+  align-items: center;
+  margin-left: 60px;
+  gap: 60px;
+}
+
+/* Right side actions with 60px spacing */
+.sticky-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Typography - All text in navbar is 20px */
+.sticky-header-nav button,
+.sticky-header-actions a {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Default state: white text */
+.nav-text {
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+/* Scrolled state: navy text */
+.sticky-header.scrolled .nav-text {
+  color: #001a32;
+}
+
+/* Hover states */
+.nav-text:hover {
+  opacity: 0.7;
+}
+
+/* Sign Up button keeps its style */
+.sticky-header-actions button {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Mobile-specific styles - Higher specificity to override base styles */
+.sticky-header.mobile {
+  height: 64px !important;
+  border-radius: 60px !important;
+  top: 8px !important;
+  left: 12px !important;
+  right: auto !important; /* Override desktop centering */
+  transform: none !important; /* Remove transform for mobile */
+  max-width: calc(
+    100vw - 24px
+  ) !important; /* Constrain to viewport width minus padding */
+  width: calc(
+    100vw - 24px
+  ) !important; /* Explicitly set width: viewport width minus left/right padding */
+  box-sizing: border-box !important; /* Include padding in width calculation */
+}
+
+.sticky-header.mobile .sticky-header-container {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.sticky-header.mobile .sticky-header-actions {
+  gap: 16px;
+}
+
+.sticky-header.mobile .sticky-header-nav button,
+.sticky-header.mobile .sticky-header-actions a {
+  font-size: 16px;
+}
+
+.sticky-header.mobile .sticky-header-actions button {
+  font-size: 16px;
+}
+
+.sticky-header.mobile .sticky-header-actions button:active {
+  transform: scale(1.05);
+}

@@ -1,0 +1,22 @@
+.onboarding-option-card.onboarding-lite-not-want-card {
+  min-height: 65px;
+  height: 65px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  .onboarding-lite-priorities-grid.onboarding-option-grid {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .onboarding-option-card.onboarding-lite-not-want-card {
+    height: auto;
+    min-height: 64px;
+    padding: 14px 16px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+}

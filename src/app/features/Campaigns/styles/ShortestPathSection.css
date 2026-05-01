@@ -1,0 +1,198 @@
+/* Shortest Path Section */
+.shortest-path-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1280px;
+  margin: 205px auto 120px;
+  padding: 0 32px;
+}
+
+.shortest-path-content {
+  flex: 1;
+  max-width: 500px;
+}
+
+.shortest-path-title {
+  font-size: var(--text-h1-size, 61px);
+  line-height: var(--text-h1-line-height, 74px);
+  font-weight: var(--text-h1-font-weight, 700);
+  letter-spacing: var(--text-h1-letter-spacing, -0.015em);
+  font-family: var(--font-lexend);
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+}
+
+.shortest-path-title .highlight {
+  background: linear-gradient(90deg, #8c72ff 0%, #80bfff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shortest-path-description {
+  font-size: var(--text-paragraph-1-size, 18px);
+  line-height: var(--text-paragraph-1-line-height, 28px);
+  font-weight: var(--text-paragraph-1-font-weight, 400);
+  font-family: var(--font-lexend);
+  color: #4a4a4a;
+}
+
+.shortest-path-video-wrapper {
+  flex: 1;
+  max-width: 600px;
+  position: relative;
+}
+
+.shortest-path-video-bg {
+  position: absolute;
+  width: 628px;
+  height: 500px;
+  background: linear-gradient(135deg, #d8d0ff 0%, #c5e2ff 100%);
+  filter: blur(60px);
+  opacity: 0.6;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.shortest-path-video {
+  position: relative;
+  width: 628px;
+  height: 429px;
+  background: #f5f5f5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.shortest-path-video video,
+.shortest-path-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  transform: scale(1.01);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .shortest-path-section {
+    flex-direction: column;
+    gap: 40px;
+    margin: 80px auto 60px;
+  }
+
+  .shortest-path-content {
+    max-width: 100%;
+  }
+
+  .shortest-path-title {
+    font-size: var(--text-h2-size, 49px);
+    line-height: 1.2;
+  }
+
+  .shortest-path-video-wrapper {
+    max-width: 100%;
+  }
+
+  .shortest-path-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 628 / 429;
+  }
+
+  .shortest-path-video-bg {
+    width: 500px;
+    height: 400px;
+    filter: blur(50px);
+  }
+}
+
+@media (max-width: 768px) {
+  .shortest-path-title {
+    font-size: var(--text-h3-size, 39px);
+  }
+
+  .shortest-path-description {
+    font-size: var(--text-body-size, 16px);
+  }
+
+  .shortest-path-video-bg {
+    width: 400px;
+    height: 320px;
+    filter: blur(40px);
+  }
+}
+
+@media (max-width: 480px) {
+  .shortest-path-section {
+    margin: 60px auto 40px;
+    padding: 0 16px;
+  }
+
+  .shortest-path-title {
+    font-size: var(--text-h4-size, 24px);
+  }
+
+  .shortest-path-video-bg {
+    width: 300px;
+    height: 240px;
+    filter: blur(30px);
+  }
+}
+
+/* Mobile-specific styles using deviceType prop */
+.shortest-path-section.mobile-device {
+  flex-direction: column !important;
+  gap: 32px !important;
+  margin: 60px auto 40px !important;
+  padding: 0 20px !important;
+  max-width: 100% !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-content {
+  max-width: 100% !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-title {
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  margin-bottom: 16px !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-description {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-description br {
+  display: none;
+}
+
+.shortest-path-section.mobile-device .shortest-path-video-wrapper {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-video {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 628 / 429;
+  border-radius: 12px !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-video video,
+.shortest-path-section.mobile-device .shortest-path-video img {
+  border-radius: 12px !important;
+}
+
+.shortest-path-section.mobile-device .shortest-path-video-bg {
+  width: 280px !important;
+  height: 220px !important;
+  filter: blur(30px) !important;
+}

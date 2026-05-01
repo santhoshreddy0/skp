@@ -1,0 +1,80 @@
+.onboarding-option-card {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  width: 100%;
+  min-height: 88px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #cbcbcb;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.onboarding-option-card:hover:not(:disabled) {
+  border-color: #a8a8a8;
+}
+
+.onboarding-option-card--selected {
+  border-color: #3d989a;
+  background: #f3fffe;
+}
+
+.onboarding-option-card:focus-visible {
+  outline: 2px solid #3d989a;
+  outline-offset: 2px;
+}
+
+.onboarding-option-card__icon-wrap {
+  flex-shrink: 0;
+}
+
+.onboarding-option-card__title {
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}
+
+.onboarding-option-card__subtitle {
+  margin-top: 4px;
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: #001a32;
+}
+
+.onboarding-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 832px;
+}
+
+@media (max-width: 1024px) {
+  .onboarding-option-grid {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .onboarding-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .onboarding-option-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

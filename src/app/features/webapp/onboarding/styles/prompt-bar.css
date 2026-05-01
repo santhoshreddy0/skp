@@ -1,0 +1,254 @@
+.onboarding-prompt-stack-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 832px;
+  margin-left: auto;
+  margin-right: auto;
+  isolation: isolate;
+}
+
+.onboarding-prompt-glow-backdrop {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(800px, calc(100% + 48px));
+  height: 179px;
+  pointer-events: none;
+  border-radius: 100px;
+  opacity: 0.6;
+  background: linear-gradient(
+    219.34deg,
+    rgba(140, 114, 255, 0.7) 31.12%,
+    rgba(70, 233, 217, 0.7) 69.78%
+  );
+  filter: blur(50px);
+}
+
+.onboarding-prompt-stack-front {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.onboarding-prompt-inner {
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(203, 203, 203, 0.55);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.onboarding-prompt-flat .onboarding-prompt-inner {
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.onboarding-prompt-textarea {
+  resize: none;
+  background: transparent;
+  outline: none;
+}
+
+.onboarding-prompt-textarea::placeholder {
+  color: #6e6e6e;
+}
+
+@keyframes onboarding-prompt-acknowledgement-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.onboarding-ai-bubble {
+  border-radius: 8px;
+  border: 1px solid rgba(203, 203, 203, 0.55);
+  background: #ffffff;
+  box-shadow: 0 0 7px rgba(191, 191, 191, 0.25);
+  padding: 16px 24px;
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #001a32;
+}
+
+.onboarding-ai-bubble--flat {
+  border-radius: 8px;
+  border: 1px solid rgba(203, 203, 203, 0.55);
+  background: #ffffff;
+  box-shadow: 0 0 7px rgba(191, 191, 191, 0.25);
+  padding: 12px 24px;
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #001a32;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .onboarding-ai-bubble--enter {
+    animation: onboarding-prompt-acknowledgement-enter 0.28s ease-out both;
+  }
+}
+
+.onboarding-prompt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 12px 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(203, 203, 203, 0.55);
+  background: #ffffff;
+  box-shadow: 0 0 7px rgba(191, 191, 191, 0.25);
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #001a32;
+  max-width: 100%;
+}
+
+.onboarding-prompt-pill__dismiss {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #001a32;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.onboarding-prompt-pill__dismiss:hover {
+  background: rgba(0, 26, 50, 0.06);
+}
+
+.onboarding-applied-main-panel {
+  width: 100%;
+  max-width: min(784px, 100%);
+  max-height: min(200px, 40vh);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.onboarding-applied-role-suggestions {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(203, 203, 203, 0.55);
+  background: #ffffff;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.onboarding-applied-role-suggestions__row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 10px 16px;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid rgba(203, 203, 203, 0.45);
+  background: #ffffff;
+  cursor: pointer;
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #001a32;
+  transition: background 0.12s ease;
+}
+
+.onboarding-applied-role-suggestions__row:last-child {
+  border-bottom: none;
+}
+
+.onboarding-applied-role-suggestions__row:hover {
+  background: rgba(0, 26, 50, 0.03);
+}
+
+.onboarding-applied-role-suggestions__label {
+  min-width: 0;
+  flex: 1;
+}
+
+.onboarding-applied-role-suggestions__add {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #a3a3a3;
+}
+
+.onboarding-job-match-role-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.onboarding-job-match-role-tag {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(203, 203, 203, 0.55);
+  background: #ffffff;
+  box-shadow: 0 0 7px rgba(191, 191, 191, 0.25);
+  padding: 16px 24px;
+}
+
+.onboarding-job-match-role-tag__label {
+  min-width: 0;
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #001a32;
+}
+
+.onboarding-job-match-role-tag__dismiss {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #001a32;
+  cursor: pointer;
+}
+
+.onboarding-job-match-role-tag__dismiss:hover {
+  background: rgba(0, 26, 50, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-prompt-glow-backdrop {
+    filter: blur(24px);
+    opacity: 0.45;
+  }
+}

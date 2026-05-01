@@ -1,0 +1,500 @@
+/* Match Hiring Managers Section */
+.match-hiring-section {
+  background: linear-gradient(180deg, #e8e4f8 0%, #e0f2ff 100%);
+  border-radius: 60px;
+  padding: 100px 90px 80px 90px;
+  margin: 120px auto;
+  width: 1282px;
+  max-width: calc(100% - 48px);
+  text-align: center;
+}
+
+.match-hiring-title {
+  font-size: var(--text-h1-size, 61px);
+  line-height: var(--text-h1-line-height, 74px);
+  font-weight: var(--text-h1-font-weight, 700);
+  letter-spacing: var(--text-h1-letter-spacing, -0.015em);
+  font-family: var(--font-lexend);
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.match-hiring-title .highlight {
+  background: linear-gradient(
+    90deg,
+    var(--color-purple-400) 0%,
+    var(--color-blue-400) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.match-hiring-title .mobile-break {
+  display: none;
+}
+
+.match-hiring-description {
+  font-size: var(--text-paragraph-1-size, 18px);
+  line-height: var(--text-paragraph-1-line-height, 28px);
+  font-weight: var(--text-paragraph-1-font-weight, 400);
+  font-family: var(--font-lexend);
+  color: #4a4a4a;
+  margin-bottom: 60px;
+}
+
+.progress-card-wrapper {
+  position: relative;
+  max-width: 836px;
+  margin: 0 auto;
+  margin-top: 160px;
+}
+
+.notification-popup {
+  position: absolute;
+  top: -100px;
+  left: 3%;
+  transform: translateX(-50%);
+  width: 293px;
+  height: 77px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  z-index: 10;
+}
+
+.notification-popup::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 5px;
+  width: 0;
+  height: 0;
+  border-top: 7.5px solid transparent;
+  border-bottom: 7.5px solid transparent;
+  border-right: 18px solid #ffffff;
+  filter: drop-shadow(-2px 0 2px rgba(0, 0, 0, 0.08));
+}
+
+.notification-icon {
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.notification-title {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-lexend);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notification-time {
+  font-size: 9px;
+  font-weight: 400;
+  font-family: var(--font-be-vietnam-pro);
+  color: rgba(141, 141, 141, 0.82);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  font-size: 9px;
+  font-weight: 400;
+  font-family: var(--font-be-vietnam-pro);
+  color: #6e6e6e;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.notification-message .message-label {
+  font-weight: 700;
+}
+
+.progress-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 42px 58px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.progress-card-title {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-lexend);
+  color: var(--color-text-primary);
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.progress-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.progress-bar-label {
+  font-size: 19px;
+  font-weight: 700;
+  font-family: var(--font-be-vietnam-pro);
+  color: var(--color-text-primary);
+}
+
+.progress-bar-steps {
+  font-size: 19px;
+  font-weight: 700;
+  font-family: var(--font-be-vietnam-pro);
+  color: var(--color-text-primary);
+}
+
+.progress-bar-step-green {
+  color: #9cbb8f;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 7px;
+  background: #9cbb8f66;
+  border-radius: 8px;
+  position: relative;
+  margin-bottom: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress-bar-fill {
+  position: absolute;
+  height: 100%;
+  background: #9cbb8f;
+  border-radius: 8px;
+  transition: width 0.5s ease;
+}
+
+.progress-dot {
+  width: 16.5px;
+  height: 16.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #9cbb8f;
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-dot.active {
+  background: #ffffff;
+  border-color: #9cbb8f;
+}
+
+.progress-dot.active::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9cbb8f;
+  animation: fadeInDot 0.4s ease-in forwards;
+}
+
+.progress-dot.completed {
+  background: #ffffff;
+  border-color: #9cbb8f;
+}
+
+.progress-dot.completed::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9cbb8f;
+  opacity: 1;
+}
+
+@keyframes fadeInDot {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.next-step-text {
+  font-size: 19px;
+  font-weight: 500;
+  font-family: var(--font-be-vietnam-pro);
+  color: #6e6e6e;
+  text-align: left;
+}
+
+.next-step-text .step-label {
+  color: #83ac72;
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+/* Large screens (laptop and above) - keep title on one line */
+@media (min-width: 1280px) {
+  .match-hiring-title {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  .match-hiring-section {
+    padding: 60px 40px;
+    margin: 80px 20px;
+  }
+
+  .match-hiring-title {
+    font-size: var(--text-h2-size, 49px);
+  }
+
+  .progress-card-wrapper {
+    margin-top: 120px;
+  }
+
+  .progress-card {
+    padding: 32px 36px;
+  }
+
+  .progress-card-title {
+    font-size: var(--text-h4-size, 31px);
+  }
+
+  .notification-popup {
+    width: 260px;
+    height: 70px;
+    top: -90px;
+    padding: 10px 14px;
+  }
+
+  .notification-title {
+    font-size: 13px;
+  }
+
+  .notification-message {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .match-hiring-section {
+    padding: 40px 24px;
+    margin: 60px 16px;
+    border-radius: 32px;
+  }
+
+  .match-hiring-title {
+    font-size: var(--text-h3-size, 39px);
+  }
+
+  .match-hiring-description {
+    font-size: var(--text-body-size, 16px);
+  }
+
+  .progress-card-wrapper {
+    margin-top: 100px;
+  }
+
+  .progress-card {
+    padding: 24px;
+  }
+
+  .progress-card-title {
+    font-size: 24px;
+  }
+
+  .progress-bar-label,
+  .progress-bar-steps {
+    font-size: 14px;
+  }
+
+  .notification-popup {
+    width: 240px;
+    height: 65px;
+    top: -80px;
+    padding: 8px 12px;
+  }
+
+  .notification-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .notification-title {
+    font-size: 12px;
+  }
+
+  .notification-time {
+    font-size: 11px;
+  }
+
+  .notification-message {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .match-hiring-section {
+    padding: 32px 20px;
+    margin: 40px 12px;
+    border-radius: 24px;
+  }
+
+  .match-hiring-title {
+    font-size: var(--text-h4-size, 24px);
+  }
+
+  .progress-card-wrapper {
+    margin-top: 80px;
+  }
+
+  .progress-card-title {
+    font-size: 20px;
+  }
+
+  .progress-dot {
+    width: 16px;
+    height: 16px;
+  }
+
+  .notification-popup {
+    width: 220px;
+    height: 60px;
+    top: -70px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .notification-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .notification-title {
+    font-size: 11px;
+  }
+
+  .notification-time {
+    font-size: 10px;
+  }
+
+  .notification-message {
+    font-size: 10px;
+  }
+}
+
+/* Mobile-specific styles using deviceType prop */
+.match-hiring-section.mobile-device {
+  padding: 40px 20px !important;
+  margin: 60px auto 40px !important;
+  border-radius: 24px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.match-hiring-section.mobile-device .match-hiring-title {
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  margin-bottom: 16px !important;
+}
+
+.match-hiring-section.mobile-device .match-hiring-title .mobile-break {
+  display: block !important;
+}
+
+.match-hiring-section.mobile-device .match-hiring-description {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  margin-bottom: 40px !important;
+}
+
+.match-hiring-section.mobile-device .progress-card-wrapper {
+  margin-top: 80px !important;
+  max-width: 100% !important;
+}
+
+.match-hiring-section.mobile-device .progress-card {
+  padding: 24px !important;
+  min-height: 240px !important;
+}
+
+.match-hiring-section.mobile-device .progress-card-title {
+  font-size: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+.match-hiring-section.mobile-device .progress-bar-label,
+.match-hiring-section.mobile-device .progress-bar-steps {
+  font-size: 14px !important;
+}
+
+.match-hiring-section.mobile-device .next-step-text {
+  font-size: 14px !important;
+}
+
+.match-hiring-section.mobile-device .notification-popup {
+  width: 220px !important;
+  height: 60px !important;
+  top: -70px !important;
+  padding: 8px 10px !important;
+  gap: 8px !important;
+}
+
+.match-hiring-section.mobile-device .notification-icon {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.match-hiring-section.mobile-device .notification-title {
+  font-size: 11px !important;
+}
+
+.match-hiring-section.mobile-device .notification-time {
+  font-size: 10px !important;
+}
+
+.match-hiring-section.mobile-device .notification-message {
+  font-size: 10px !important;
+}

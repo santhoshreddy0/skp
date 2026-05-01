@@ -1,0 +1,135 @@
+.onboarding-driving-change-stack {
+  display: flex;
+  width: 100%;
+  max-width: 832px;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.onboarding-driving-change-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 264px));
+  gap: 20px;
+  width: 100%;
+  max-width: 832px;
+  justify-content: center;
+}
+
+.onboarding-driving-change-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 264px));
+  gap: 30px;
+  max-width: 558px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 620px) {
+  .onboarding-driving-change-grid--two {
+    grid-template-columns: 1fr;
+    max-width: 832px;
+  }
+}
+
+@media (max-width: 900px) {
+  .onboarding-driving-change-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .onboarding-driving-change-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.onboarding-driving-change-reasons-intro {
+  max-width: 678px;
+  padding: 0 22px;
+  text-align: center;
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.375;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}
+
+.onboarding-driving-change-reasons-question {
+  width: 100%;
+  max-width: 832px;
+  padding: 0 16px;
+  text-align: center;
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}
+
+@media (min-width: 1024px) {
+  .onboarding-driving-change-reasons-question {
+    font-size: 22px;
+  }
+}
+
+.onboarding-driving-change-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  min-height: 88px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #cbcbcb;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.onboarding-driving-change-card--selected {
+  border-color: #3d989a;
+  background: #f3fffe;
+}
+
+.onboarding-driving-change-card--readonly {
+  cursor: default;
+}
+
+.onboarding-driving-change-card--tall {
+  min-height: 88px;
+}
+
+.onboarding-driving-change-card__title {
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}
+
+.onboarding-driving-change-card__subtitle {
+  margin-top: 4px;
+  font-family: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: #001a32;
+}
+
+.onboarding-driving-change-comfort-sub {
+  max-width: 608px;
+  text-align: center;
+  font-family: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #001a32;
+}

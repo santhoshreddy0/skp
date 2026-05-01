@@ -1,0 +1,415 @@
+@media not (min-width: 769px) {
+  .onboarding-page {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    justify-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    height: 100svh;
+    max-height: 100svh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    --onboarding-canvas-bottom-pad: clamp(140px, 30svh, 220px);
+  }
+
+  .onboarding-page > header.onboarding-progress-header {
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .onboarding-page > main.onboarding-main {
+    grid-row: 2;
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .onboarding-page--tall-prompt-footer {
+    --onboarding-canvas-bottom-pad: clamp(200px, 42svh, 320px);
+  }
+
+  .onboarding-progress-header {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    background: #ffffff;
+  }
+
+  .onboarding-page--steps
+    .onboarding-progress-header:not(.onboarding-progress-header--mobile-figma) {
+    background: #f4f4f4;
+  }
+
+  .onboarding-progress-header:not(.onboarding-progress-header--mobile-figma) {
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+
+  .onboarding-welcome__stack {
+    gap: 25px;
+  }
+
+  .onboarding-welcome__body {
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .onboarding-welcome__cta {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-height: 36px;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    padding: 0;
+  }
+
+  .onboarding-page:not(.onboarding-page--lite-responsive) .onboarding-main {
+    flex: unset !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    align-items: stretch;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    justify-content: flex-start;
+  }
+
+  .onboarding-page .onboarding-main__shell {
+    box-sizing: border-box;
+    display: block;
+    flex: 1 1 0;
+    align-self: stretch;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 26, 50, 0.45) rgba(0, 0, 0, 0.06);
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(
+      var(--onboarding-canvas-bottom-pad) + env(safe-area-inset-bottom, 0px) +
+        16px
+    );
+  }
+
+  .onboarding-page .onboarding-main__shell::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .onboarding-page .onboarding-main__shell::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+  }
+
+  .onboarding-page .onboarding-main__shell::-webkit-scrollbar-thumb {
+    background: rgba(0, 26, 50, 0.4);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .onboarding-page--tall-prompt-footer .onboarding-main__shell {
+    padding-top: max(56px, env(safe-area-inset-top, 0px));
+  }
+
+  .onboarding-page .onboarding-main .onboarding-main__inner {
+    box-sizing: border-box;
+    flex: 0 1 auto !important;
+    min-height: 100%;
+    width: 100%;
+    max-width: min(var(--onboarding-content-max, 832px), 100%);
+    margin-inline: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-left: 0;
+    padding-right: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .onboarding-page .onboarding-welcome {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+  }
+
+  .onboarding-page .onboarding-ask-name {
+    width: 100%;
+    min-height: 0;
+    text-align: center;
+  }
+
+  .onboarding-ask-name__heading {
+    width: 100%;
+    max-width: 832px;
+  }
+
+  .onboarding-ask-name__lead {
+    letter-spacing: -0.02em;
+  }
+
+  .onboarding-ask-name__question {
+    margin-top: 0.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .onboarding-page
+    .onboarding-main__shell:has(.onboarding-option-grid)
+    .onboarding-main__inner,
+  .onboarding-page
+    .onboarding-main__shell:has(.onboarding-direction-grid)
+    .onboarding-main__inner,
+  .onboarding-page
+    .onboarding-main__shell:has(.onboarding-where-at-grid)
+    .onboarding-main__inner,
+  .onboarding-page
+    .onboarding-main__shell:has(.onboarding-driving-change-grid)
+    .onboarding-main__inner,
+  .onboarding-page
+    .onboarding-main__shell:has(.onboarding-job-strip)
+    .onboarding-main__inner {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+
+  .onboarding-page .onboarding-main__inner > div:has(.onboarding-option-grid),
+  .onboarding-page
+    .onboarding-main__inner
+    > div:has(.onboarding-direction-grid),
+  .onboarding-page .onboarding-main__inner > div:has(.onboarding-where-at-grid),
+  .onboarding-page
+    .onboarding-main__inner
+    > div:has(.onboarding-driving-change-grid) {
+    gap: 1.5rem;
+  }
+
+  .onboarding-footer-slot {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background-color: #ffffff;
+  }
+
+  .onboarding-page--steps .onboarding-footer-slot {
+    background-color: #f4f4f4;
+  }
+
+  .onboarding-page .onboarding-option-grid,
+  .onboarding-page .onboarding-direction-grid,
+  .onboarding-page .onboarding-where-at-grid,
+  .onboarding-page .onboarding-driving-change-grid,
+  .onboarding-page .onboarding-driving-change-grid--two {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .onboarding-page .onboarding-job-strip {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow-x: visible;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .onboarding-page .onboarding-job-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .onboarding-page--direction-applied-roles-figma
+    .onboarding-direction-applied-roles {
+    gap: 0;
+  }
+
+  .onboarding-applied-roles-two-line {
+    gap: 25px;
+  }
+
+  .onboarding-applied-roles-two-line h1 {
+    font-family:
+      var(--font-lexend), "Lexend", ui-sans-serif, system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #001a32;
+  }
+
+  .onboarding-applied-roles-two-line p {
+    font-family:
+      var(--font-be-vietnam-pro), "Be Vietnam Pro", ui-sans-serif, system-ui,
+      sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #001a32;
+  }
+
+  .onboarding-applied-roles-mobile-history-wrap {
+    width: 100%;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 0 7px rgba(191, 191, 191, 0.25);
+  }
+
+  .onboarding-applied-roles-mobile-history-wrap
+    .onboarding-applied-role-suggestions {
+    max-height: 188px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: none;
+    padding: 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .onboarding-applied-roles-mobile-history-wrap
+    .onboarding-applied-role-suggestions__row {
+    gap: 24px;
+    min-height: 40px;
+    padding: 10px 0;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .onboarding-applied-roles-mobile-history-wrap
+    .onboarding-applied-role-suggestions__add {
+    color: #001a32;
+  }
+
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-direction-job-matches
+    > h2 {
+    display: flex;
+    min-height: 45px;
+    width: 100%;
+    max-width: 345px;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #001a32;
+  }
+
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-direction-job-matches
+    > p {
+    width: 100%;
+    max-width: 345px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #001a32;
+  }
+
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-job-matches-strip-bleed {
+    margin-left: -24px;
+    margin-right: -24px;
+    width: calc(100% + 48px);
+    max-width: none;
+  }
+
+  .onboarding-page--direction-job-matches-figma .onboarding-job-strip {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: 17px;
+    height: 182px;
+    max-height: 182px;
+    padding: 0 max(24px, env(safe-area-inset-left, 0px)) 4px
+      max(24px, env(safe-area-inset-right, 0px));
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .onboarding-page--direction-job-matches-figma .onboarding-job-card {
+    flex: 0 0 auto !important;
+    width: 320px !important;
+    max-width: none !important;
+    min-height: 180px !important;
+    height: 182px !important;
+    box-shadow: 2px 2px 7px 0 rgba(191, 191, 191, 0.25) !important;
+  }
+
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-job-card:first-child {
+    width: min(380px, calc(100vw - 48px)) !important;
+  }
+
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-job-card__rail--purple,
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-job-card__rail--green {
+    border-radius: 10px 0 0 10px;
+  }
+
+  .onboarding-page--direction-job-matches-figma .onboarding-job-card__save {
+    display: none !important;
+  }
+
+  .onboarding-page--direction-job-matches-figma .onboarding-job-card__footer {
+    justify-content: flex-start;
+  }
+
+  .onboarding-page--direction-job-matches-figma
+    .onboarding-job-match-role-tags-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .onboarding-page--direction-job-matches-figma .onboarding-job-match-role-tag {
+    width: 100%;
+    justify-content: space-between;
+    border: none;
+    box-shadow: 0 0 7px rgba(191, 191, 191, 0.25);
+  }
+}

@@ -1,0 +1,192 @@
+/* Career map – base and responsive layout */
+
+/* Root scroll container */
+.career-map-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Section: centers map, min-height by viewport */
+.career-map-section {
+  width: 100%;
+  height: 100%;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  .career-map-section {
+    min-height: 45vh;
+  }
+}
+
+@media (min-width: 768px) {
+  .career-map-section {
+    min-height: 50vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-map-section {
+    min-height: 55vh;
+  }
+}
+
+/* Map wrapper – sizing and padding by breakpoint */
+.career-map-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  transform: none;
+  user-select: none;
+  -webkit-user-select: none;
+  padding-left: 8px;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 480px) {
+  .career-map-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (min-width: 640px) {
+  .career-map-wrapper {
+    max-width: 600px;
+    padding-left: 24px;
+    padding-right: 24px;
+    min-height: 320px;
+  }
+}
+
+@media (min-width: 768px) {
+  .career-map-wrapper {
+    max-width: 720px;
+    padding-left: 24px;
+    padding-right: 24px;
+    min-height: 380px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-map-wrapper {
+    max-width: 900px;
+    padding-left: 0;
+    padding-right: 0;
+    min-height: 400px;
+  }
+}
+
+/* Desktop: reference from design (green path / first-layer cluster ~458.57 × 220.71) */
+@media (min-width: 1280px) {
+  .career-map-wrapper {
+    max-width: 900px;
+    min-height: 420px;
+    /* Reference dimensions from desktop design for first-layer area */
+    --desktop-ref-width: 458.57px;
+    --desktop-ref-height: 220.71px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .career-map-wrapper {
+    max-width: 900px;
+    min-height: 480px;
+  }
+}
+
+/* > 1920px – large desktop / 2K+ */
+@media (min-width: 1921px) {
+  .career-map-section {
+    min-height: 62vh;
+  }
+  .career-map-wrapper {
+    max-width: 1000px;
+    min-height: 580px;
+  }
+}
+
+/* 2560px – 2K / QHD: larger map so it doesn’t look small */
+@media (min-width: 2560px) {
+  .career-map-section {
+    min-height: 68vh;
+  }
+  .career-map-wrapper {
+    max-width: 1280px;
+    min-height: 720px;
+  }
+}
+
+/* 3840px – 4K / UHD: scale map to use more of the viewport */
+@media (min-width: 3840px) {
+  .career-map-section {
+    min-height: 72vh;
+  }
+  .career-map-wrapper {
+    max-width: min(1600px, 42vw);
+    min-height: min(900px, 42vh);
+  }
+}
+
+/* Overlay SVG (active path) – ensure it matches wrapper at all breakpoints */
+.career-map-overlay-svg {
+  min-height: 280px;
+}
+
+@media (min-width: 640px) {
+  .career-map-overlay-svg {
+    min-height: 320px;
+  }
+}
+
+@media (min-width: 768px) {
+  .career-map-overlay-svg {
+    min-height: 380px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-map-overlay-svg {
+    min-height: 400px;
+  }
+}
+
+/* Desktop: match wrapper so green path (active) aligns with dashed paths */
+@media (min-width: 1280px) {
+  .career-map-overlay-svg {
+    min-height: 420px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .career-map-overlay-svg {
+    min-height: 480px;
+  }
+}
+
+@media (min-width: 1921px) {
+  .career-map-overlay-svg {
+    min-height: 580px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .career-map-overlay-svg {
+    min-height: 720px;
+  }
+}
+
+@media (min-width: 3840px) {
+  .career-map-overlay-svg {
+    min-height: min(900px, 42vh);
+  }
+}

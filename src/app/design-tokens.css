@@ -1,0 +1,196 @@
+/* Design Tokens - CSS Variables */
+/* Based on design-tokens.ts - Defines all design system values as CSS custom properties */
+
+:root {
+  /* ========== COLOR TOKENS ========== */
+
+  /* Primary Colors */
+  --color-primary-teal: #46e9d9;
+  --color-primary-navy: #001a32;
+  --color-primary-mustard: #ebcc6c;
+  --color-primary-glacier: #9bb7c5;
+  --color-primary-quiet-green: #9cbb8f;
+  --color-primary-off-white: #fcfcfc;
+  --color-primary-medium-slate-blue: #8c72ff;
+
+  /* Semantic Colors */
+  --color-semantic-success: #46e9d9;
+  --color-semantic-warning: #ebcc6c;
+  --color-semantic-error: #ff6b6b;
+  --color-semantic-info: #8c72ff;
+
+  /* Neutral Colors */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fcfcfc;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+
+  /* Background Colors */
+  --color-background-primary: #fcfcfc;
+  --color-background-secondary: #f5f5f5;
+  --color-background-tertiary: #e5e5e5;
+  --color-background-inverse: #001a32;
+
+  /* Text Colors */
+  --color-text-primary: #001a32;
+  --color-text-secondary: #525252;
+  --color-text-tertiary: #737373;
+  --color-text-inverse: #fcfcfc;
+  --color-text-muted: #a3a3a3;
+
+  /* ========== TYPOGRAPHY TOKENS ========== */
+
+  /* Font Families - Note: --font-lexend and --font-be-vietnam-pro are set by Next.js Google Fonts */
+  /* These are fallback font stacks that will use the Next.js font variables */
+  --font-family-lexend: var(--font-lexend), "Lexend", sans-serif;
+  --font-family-be-vietnam-pro:
+    var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
+
+  /* Display Sizes */
+  --text-display-1-size: 127.88px;
+  --text-display-1-line-height: 1.2;
+  --text-display-1-font-weight: 700;
+
+  --text-display-2-size: 61.04px;
+  --text-display-2-line-height: 1.2;
+  --text-display-2-font-weight: 700;
+
+  /* Heading Sizes */
+  --text-h1-size: 61px;
+  --text-h1-line-height: 74px;
+  --text-h1-font-weight: 700;
+  --text-h1-letter-spacing: -0.015em;
+
+  --text-h2-size: 49px;
+  --text-h2-line-height: 58px;
+  --text-h2-font-weight: 600;
+
+  --text-h3-size: 39px;
+  --text-h3-line-height: 48px;
+  --text-h3-font-weight: 600;
+
+  --text-h4-size: 24px;
+  --text-h4-line-height: 28px;
+  --text-h4-font-weight: 600;
+
+  --text-h5-size: 22.62px;
+  --text-h5-line-height: 1.4;
+  --text-h5-font-weight: 600;
+
+  --text-h6-size: 20px;
+  --text-h6-line-height: 1.4;
+  --text-h6-font-weight: 600;
+
+  /* Subtitle Sizes */
+  --text-subtitle-1-size: 31px;
+  --text-subtitle-1-line-height: 38px;
+  --text-subtitle-1-font-weight: 400;
+
+  --text-subtitle-2-size: 25px;
+  --text-subtitle-2-line-height: 30px;
+  --text-subtitle-2-font-weight: 400;
+
+  --text-subtitle-3-size: 20px;
+  --text-subtitle-3-line-height: 24px;
+  --text-subtitle-3-font-weight: 400;
+
+  /* Paragraph Sizes */
+  --text-paragraph-1-size: 18px;
+  --text-paragraph-1-line-height: 28px;
+  --text-paragraph-1-font-weight: 400;
+
+  --text-paragraph-2-size: 16px;
+  --text-paragraph-2-line-height: 24px;
+  --text-paragraph-2-font-weight: 400;
+
+  /* Body Text (Legacy - map to paragraph sizes) */
+  --text-body-lg-size: 18px;
+  --text-body-lg-line-height: 28px;
+  --text-body-lg-font-weight: 400;
+
+  --text-body-size: 16px;
+  --text-body-line-height: 24px;
+  --text-body-font-weight: 400;
+
+  --text-body-sm-size: 14px;
+  --text-body-sm-line-height: 1.5;
+  --text-body-sm-font-weight: 400;
+
+  --text-body-xs-size: 12px;
+  --text-body-xs-line-height: 1.5;
+  --text-body-xs-font-weight: 400;
+
+  /* Button Text */
+  --text-button-size: 12px;
+  --text-button-line-height: 1.4;
+  --text-button-font-weight: 600;
+
+  /* ========== SPACING TOKENS ========== */
+
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+  --spacing-40: 160px;
+  --spacing-48: 192px;
+  --spacing-56: 224px;
+  --spacing-64: 256px;
+
+  /* ========== BORDER RADIUS TOKENS ========== */
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ========== SHADOW TOKENS ========== */
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  /* ========== BREAKPOINT TOKENS (for reference in JS) ========== */
+  /* Align with design-system: laptop, desktop, 2k, 4k */
+
+  --breakpoint-laptop: 1440px;
+  --breakpoint-desktop: 1920px;
+  --breakpoint-2k: 2560px;
+  --breakpoint-4k: 3840px;
+
+  /* ========== ADDITIONAL USEFUL TOKENS ========== */
+
+  /* CTA Button Colors */
+  --color-primary-fill-cta: var(--color-primary-teal);
+  --color-primary-fill-cta-hover: #3dd6c6;
+}
+
+/* ========== GLOBAL TYPOGRAPHY STYLES ========== */
+
+h1 {
+  letter-spacing: var(--text-h1-letter-spacing);
+}

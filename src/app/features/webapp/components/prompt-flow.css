@@ -1,0 +1,189 @@
+/* Prompt flow – 990×180 design converted to viewport % (ref 1920×1080)
+   width: 990/1920 = 51.5625%,  height: 180/1080 = 16.6667%
+   Responsive via vw/vh and max-width/max-height at breakpoints */
+
+.prompt-flow-section {
+  box-sizing: border-box;
+  width: 92vw;
+  max-width: 990px;
+  height: 20vh;
+  max-height: 180px;
+  min-height: 140px;
+}
+
+@media (min-width: 480px) {
+  .prompt-flow-section {
+    width: 85vw;
+    height: 18vh;
+    min-height: 150px;
+  }
+}
+
+@media (min-width: 640px) {
+  .prompt-flow-section {
+    width: 75vw;
+    height: 17.5vh;
+    min-height: 155px;
+  }
+}
+
+@media (min-width: 768px) {
+  .prompt-flow-section {
+    width: 65vw;
+    height: 17vh;
+    min-height: 160px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prompt-flow-section {
+    width: 58vw;
+    height: 16.8vh;
+    min-height: 165px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .prompt-flow-section {
+    width: 53vw;
+    height: 16.67vh;
+    min-height: 170px;
+  }
+}
+
+/* Desktop: 990×180 → 51.5625vw × 16.6667vh (capped at 990px, 180px) */
+@media (min-width: 1440px) {
+  .prompt-flow-section {
+    width: 51.5625vw;
+    max-width: 990px;
+    height: 16.6667vh;
+    max-height: 180px;
+    min-height: 180px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .prompt-flow-section {
+    width: 990px;
+    height: 180px;
+    min-height: 180px;
+    max-height: 180px;
+  }
+}
+
+/* > 1920px – large desktop / 2K+ */
+@media (min-width: 1921px) {
+  .prompt-flow-section {
+    width: 1050px;
+    max-width: 1050px;
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+  }
+}
+
+/* 2560px – 2K / QHD: larger text area */
+@media (min-width: 2560px) {
+  .prompt-flow-section {
+    width: 1320px;
+    max-width: 1320px;
+    height: 240px;
+    min-height: 240px;
+    max-height: 240px;
+  }
+}
+
+/* 3840px – 4K / UHD: scale up so prompt is visible and usable */
+@media (min-width: 3840px) {
+  .prompt-flow-section {
+    width: min(1680px, 44vw);
+    max-width: 1680px;
+    height: min(320px, 15vh);
+    min-height: 280px;
+    max-height: 320px;
+  }
+}
+
+/* Section padding scales with breakpoint */
+.prompt-flow-section {
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  .prompt-flow-section {
+    padding: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prompt-flow-section {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .prompt-flow-section {
+    padding: 18px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .prompt-flow-section {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 3840px) {
+  .prompt-flow-section {
+    padding: 24px;
+  }
+}
+
+/* Inner content fills section; gap scales with breakpoint */
+.prompt-flow-inner {
+  flex: 1 1 0;
+  min-height: 0;
+  box-sizing: border-box;
+  gap: 10px;
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  .prompt-flow-inner {
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prompt-flow-inner {
+    gap: 12px;
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .prompt-flow-inner {
+    gap: 12px;
+    padding: 16px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .prompt-flow-inner {
+    gap: 14px;
+    padding: 18px;
+  }
+}
+
+@media (min-width: 3840px) {
+  .prompt-flow-inner {
+    gap: 16px;
+    padding: 20px;
+  }
+}
+
+.prompt-flow-textarea-wrap {
+  flex: 1 1 0;
+  min-height: 36px;
+}

@@ -1,0 +1,18 @@
+export const DIRECTION_APPLIED_ROLE_SUGGESTIONS: readonly string[] = [
+  "Clinical Research Coordinator",
+  "Clinical Nurse Educator",
+  "Clinical Data Manager",
+  "Clinical Operations Manager",
+  "Clinical Trial Associate",
+  "Clinical Documentation Specialist",
+  "Clinical Pharmacist",
+  "Clinical Laboratory Scientist",
+  "Clinical Project Manager",
+  "Nurse Practitioner — Primary Care",
+  "Registered Nurse — ICU",
+  "Medical Science Liaison",
+  "Healthcare Data Analyst",
+  "Patient Care Coordinator",
+  "Care Navigator",
+  "Health Informatics Specialist",
+];

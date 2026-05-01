@@ -1,0 +1,45 @@
+/* Real Journeys Section */
+.real-journeys-section {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.real-journeys-text {
+  font-size: var(--text-subtitle-3-size, 20px);
+  font-weight: var(--text-subtitle-3-font-weight, 400);
+  line-height: var(--text-subtitle-3-line-height, 24px);
+  padding-top: 140px;
+  margin-bottom: 32px;
+  font-family: var(--font-lexend);
+  color: #6e6e6e;
+}
+
+.profile-users-image {
+  width: 252px;
+  height: 44px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Mobile-specific styles */
+.real-journeys-section.mobile-device {
+  margin-top: -30px !important; /* Negative margin to create peek effect */
+  margin-bottom: 80px !important;
+  position: relative;
+  z-index: 5; /* Ensure it appears above background but below hero (z-index: 10) */
+}
+
+.real-journeys-section.mobile-device .real-journeys-text {
+  padding-top: 0 !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.real-journeys-section.mobile-device .profile-users-image {
+  width: 183px;
+  height: 32px;
+  margin: 0 auto;
+  display: block;
+}

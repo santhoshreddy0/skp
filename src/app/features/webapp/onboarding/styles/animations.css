@@ -1,0 +1,38 @@
+@keyframes onboarding-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.onboarding-spinner-ring {
+  animation: onboarding-spin 0.9s linear infinite;
+}
+
+.onboarding-figma-loader-ring {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-purple-400, #8c72ff) 0deg,
+    var(--color-teal-400, #46e9d9) 180deg,
+    var(--color-purple-400, #8c72ff) 360deg
+  );
+  -webkit-mask: radial-gradient(
+    closest-side,
+    transparent 71.42857%,
+    black 71.5%
+  );
+  mask: radial-gradient(closest-side, transparent 71.42857%, black 71.5%);
+}
+
+.onboarding-figma-loader-spin {
+  transform-origin: center center;
+  animation: onboarding-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-spinner-ring,
+  .onboarding-figma-loader-spin {
+    animation: none;
+  }
+}

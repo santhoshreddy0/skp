@@ -1,0 +1,100 @@
+.onboarding-page {
+  --onboarding-content-max: 832px;
+
+  --onboarding-canvas-bottom-pad: clamp(300px, 42svh, 520px);
+  box-sizing: border-box;
+  min-height: 100dvh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  color: #001a32;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+.onboarding-page--tall-prompt-footer {
+  --onboarding-canvas-bottom-pad: clamp(400px, 56svh, 720px);
+}
+
+.onboarding-page--steps {
+  background: #f4f4f4;
+}
+
+.onboarding-page--direction {
+  background: #ffffff;
+}
+
+.onboarding-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 40px;
+  padding-bottom: calc(
+    var(--onboarding-canvas-bottom-pad) + env(safe-area-inset-bottom, 0px) + 8px
+  );
+}
+
+.onboarding-page--tall-prompt-footer .onboarding-main {
+  padding-top: 56px;
+}
+
+.onboarding-footer-slot {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px max(24px, env(safe-area-inset-right, 0px))
+    calc(32px + env(safe-area-inset-bottom, 0px))
+    max(24px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .onboarding-page {
+    --onboarding-canvas-bottom-pad: clamp(320px, 48svh, 560px);
+  }
+
+  .onboarding-page--tall-prompt-footer {
+    --onboarding-canvas-bottom-pad: clamp(420px, 58svh, 720px);
+  }
+
+  .onboarding-main {
+    justify-content: flex-start;
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-bottom: calc(
+      var(--onboarding-canvas-bottom-pad) + env(safe-area-inset-bottom, 0px) +
+        16px
+    );
+  }
+
+  .onboarding-page--tall-prompt-footer .onboarding-main {
+    padding-top: max(40px, env(safe-area-inset-top, 0px));
+  }
+}
+
+.onboarding-footer-slot > * {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--onboarding-content-max);
+}
+
+@media (min-width: 769px) {
+  .onboarding-main__shell {
+    display: contents;
+  }
+}

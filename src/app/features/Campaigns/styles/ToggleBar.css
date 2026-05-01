@@ -1,0 +1,121 @@
+/* Toggle Bar Styles */
+
+.toggle-bar-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 228px;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 10;
+}
+
+.toggle-bar-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12); /* Same frosted glass as navbar */
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 100px;
+  padding: 0;
+  gap: 0;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: auto;
+  height: 56px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Animated slider background */
+.toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 100px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 0;
+}
+
+.toggle-option {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  padding: 0 28px;
+  font-size: 20px;
+  font-weight: 400;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+/* Active state - white background */
+.toggle-option.active {
+  color: #001a32;
+}
+
+/* Hover state for non-active buttons */
+.toggle-option:not(.active):hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Mobile-specific styles */
+.toggle-bar-wrapper.mobile-device {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.toggle-bar-wrapper.mobile-device .toggle-bar-container {
+  height: 48px !important;
+  box-sizing: border-box !important; /* Ensure border is included in height */
+}
+
+.toggle-bar-wrapper.mobile-device .toggle-option {
+  padding: 0 20px;
+  font-size: 16px !important; /* 16pt */
+  line-height: 1.2;
+}
+
+/* Media queries for responsive breakpoints - only apply when NOT using deviceType prop */
+/* These are for width-based responsive design, separate from deviceType-based styling */
+@media (max-width: 768px) {
+  /* Only apply if mobile-device class is NOT present (deviceType-based takes precedence) */
+  .toggle-bar-wrapper:not(.mobile-device) .toggle-bar-container {
+    height: 48px;
+  }
+
+  .toggle-bar-wrapper:not(.mobile-device) .toggle-option {
+    padding: 0 20px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ensure mobile-device class takes precedence - keep 48px height */
+  .toggle-bar-wrapper.mobile-device .toggle-bar-container {
+    height: 48px !important;
+  }
+
+  /* Only apply if mobile-device class is NOT present */
+  .toggle-bar-wrapper:not(.mobile-device) .toggle-bar-container {
+    height: 44px;
+  }
+
+  .toggle-bar-wrapper:not(.mobile-device) .toggle-option {
+    padding: 0 16px;
+    font-size: 16px;
+  }
+}
